@@ -1,14 +1,19 @@
-1. 使用kubeadm一键部署kubernetes集群(1个master+多node模式)
+# 1. 使用kubeadm一键部署kubernetes集群(1个master+多node模式)
 系统要求：centos7以上，最小化安装
 
-部署kubernetes master服务器
-1.下载k8s-deploy
+# 部署kubernetes master服务器
+### 1.下载k8s-deploy
 https://github.com/cookcodeblog/k8s-deploy
-下载解压后把kubeadm_v1.11.0文件夹复制到master服务器上(此处放在/root路径下面)，在/root/kubeadm_v1.11.0下面执行
+
+下载解压后把kubeadm_v1.11.0文件夹复制到master服务器上(此处放在/root路径下面)
+
+在/root/kubeadm_v1.11.0下面执行
+
 #chmod u+x*.sh
+
 让sh脚本具有可执行性。
-2.在/root/kubeadm_v1.11.0目录下面执行
-#cat kubeadm_init_master.sh
+### 2.在/root/kubeadm_v1.11.0目录下面执行
+### #cat kubeadm_init_master.sh
 然后逐步执行(不建议执行./kubeadm_init_master.sh)。
 #./01_pre_check_and_configure.sh
 #./02_install_docker.sh
