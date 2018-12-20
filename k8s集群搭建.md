@@ -49,6 +49,7 @@ https://github.com/cookcodeblog/k8s-deploy
 #kubeadm token create --print-join-command
 
 备注：新节点需要在/etc/docker/daemon.json里添加harbor私有仓库地址"insecure-registries": ["10.4.7.153:180"],然后保存退出，执行：
+
 #systemctl stop docker
 
 #systemctl daemon-reload
