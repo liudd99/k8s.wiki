@@ -21,21 +21,66 @@ wget https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-co
 
 修改前
 
-- --source=kubernetes:https://kubernetes.default
+` - --source=kubernetes:https://kubernetes.default`
 
 修改后
 
- - --source=kubernetes:https://kubernetes.default?kubeletHttps=true&kubeletPort=10250&insecure=true
+`- --source=kubernetes:https://kubernetes.default?kubeletHttps=true&kubeletPort=10250&insecure=true`
 
-修改heapater-rbac.yaml文件，将 serviceAccount kube-system:heapster 与 ClusterRole system:kubelet-api-admin 绑定，授予它调用 kubelet API 的权限
+## 3.修改heapater-rbac.yaml文件，将 serviceAccount kube-system:heapster 与 ClusterRole system:kubelet-api-admin 绑定，授予它调用 kubelet API 的权限
  
+`metadata:`
 
-## 3.部署yaml文件
+  `name: heapster`
 
-#kubectl cteate –f /root/heapater
+`roleRef:`
+
+  `apiGroup: rbac.authorization.k8s.io`
+
+  `kind: ClusterRole`
+
+  `name: system:heapster`
+
+`subjects:`
+
+`- kind: ServiceAccount`
+
+  `name: heapster`
+
+  `namespace: kube-system`
+
+`---`
+
+`kind: ClusterRoleBinding`
+
+`apiVersion: rbac.authorization.k8s.io/v1beta1`
+
+`metadata:`
+
+  `name: heapster-kubelet-api`
+
+`roleRef:`
+
+  `apiGroup: rbac.authorization.k8s.io`
+
+  `kind: ClusterRole`
+
+  `name: system:kubelet-api-admin`
+
+`subjects:`
+
+`- kind: ServiceAccount`
+
+  `name: heapster`
+
+  `namespace: kube-system`
+
+## 4.部署yaml文件
+
+`#kubectl cteate –f /root/heapater`
 
 删除清理重新部署
 
-#kubectl delete –f /root/heapater
+`#kubectl delete –f /root/heapater`
 
 注：部署完成后在k8s仪表板上可能显示无法pull镜像，这是因为image地址失效，可以网上搜索有效地址更改，或者后期整理好后在私有仓库harbor中pull，harbor仓库地址：(http://10.4.7.153:180)
