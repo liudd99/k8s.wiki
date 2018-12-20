@@ -1,4 +1,4 @@
-使用kubeadm一键部署kubernetes集群(1个master+多node模式)
+1. 使用kubeadm一键部署kubernetes集群(1个master+多node模式)
 系统要求：centos7以上，最小化安装
 
 部署kubernetes master服务器
