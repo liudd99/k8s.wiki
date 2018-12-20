@@ -18,8 +18,8 @@ wget https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-co
 ## 2.修改yaml文件
 
 a)修改heapater.yaml文件,因为 kubelet 启用了 https 所以如下配置需要增加 https 端口
- 
-apiVersion: v1_
+
+apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: heapster
@@ -49,7 +49,6 @@ spec:
         - --source=kubernetes:https://kubernetes.default?kubeletHttps=true&kubeletPort=10250&insecure=true
         - --sink=influxdb:http://monitoring-influxdb.kube-system.svc:8086
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
