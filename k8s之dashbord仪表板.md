@@ -1,11 +1,11 @@
 ## 部署kubernetes dashboard仪表盘
 ### 1.还是在k8s-deploy文件下面把k8s_dashboard上传到master服务器上（/root/k8s_dashboard），同样是在该文件夹下面以root执行
 
-#chmod u+x *.sh
+`#chmod u+x *.sh`
 
 ### 2.在/root/k8s_dashboard下面执行
 
-#./deploy_k8s_dashboard.sh
+`#./deploy_k8s_dashboard.sh`
 
 a)安装脚本会生成一个Sample Service Account (admin-user) 的Token，需要从控制台日志中复制该token。
 
@@ -27,9 +27,9 @@ https://<master-ip>:<apiserver-port>/api/v1/namespaces/kube-system/services/http
 
 注：
 
-1.可以通过运行kubectl cluster-info 来查看master-ip和apiserver-port
+1.可以通过运行`#kubectl cluster-info` 来查看master-ip和apiserver-port
      
 2.如果token忘记了，可以运行下面命令来获取admin-user的Service Account的token：
 
-kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
+`#kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print }')`
 
