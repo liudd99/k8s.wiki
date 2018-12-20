@@ -12,6 +12,7 @@ traefik-rbac.yaml
 traefik-deployment.yaml
 
 `#kubectl cteate -f /root/traefik-1.7/examples/k8s/traefik-deployment.yaml`
+
 `#kubectl cteate -f /root/traefik-1.7/examples/k8s/traefik-rbac.yaml`
 
 两个文件，此时 Traefik 已经启动成功了，它同时启动了 80 和 8080 端口，80 对应的服务端口，8080 对应的 UI 端口，我们可以通过查看服务暴漏端口号浏览器访问下了提供的 UI 界面
