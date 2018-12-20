@@ -31,18 +31,28 @@ https://github.com/cookcodeblog/k8s-deploy
 #./06_install_flannel.sh
 
 注：
+
 1．该脚本执行中可能存在镜像地址失效问题，则需更改有效地址。
+
 2．在执行完05_kubeadm_init.sh后，把输出的kubeadm join内容保存起来，后面部署node节点时有用。
 
 
-部署kubernetes node服务器
+# 部署kubernetes node服务器
+
 1.同上，还是上传kubeadm_v1.11.0文件到node节点服务器上，路径同master服务器一样，同样是在该文件夹下面以root执行
+
 #chmod u+x *.sh
-2.把刚复制保存的kubeadm join内容粘贴到kubeadm_join_node.sh最后，然后再执行kubeadm_join_node.sh脚本，使该节点加入到集群当中。（如果忘了kubeadm join内容，可在master服务器上执行#kubeadm token create --print-join-command重新获取）。
+
+2.把刚复制保存的kubeadm join内容粘贴到kubeadm_join_node.sh最后，然后再执行kubeadm_join_node.sh脚本，使该节点加入到集群当中。
+如果忘了kubeadm join内容，可在master服务器上执行
+
+#kubeadm token create --print-join-command
 
 备注：新节点需要在/etc/docker/daemon.json里添加harbor私有仓库地址"insecure-registries": ["10.4.7.153:180"],然后保存退出，执行：
 #systemctl stop docker
+
 #systemctl daemon-reload
+
 #systemctl start docker
 
 
