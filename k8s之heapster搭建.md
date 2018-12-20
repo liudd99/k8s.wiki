@@ -23,7 +23,7 @@ a)修改heapater.yaml文件,因为 kubelet 启用了 https 所以如下配置需
 b)修改heapater-rbac.yaml文件，将 serviceAccount kube-system:heapster 与 ClusterRole system:kubelet-api-admin 绑定，授予它调用 kubelet API 的权限
  
 
-3.部署yaml文件
+## 3.部署yaml文件
 
 #kubectl cteate –f /root/heapater
 
