@@ -13,13 +13,21 @@ https://github.com/cookcodeblog/k8s-deploy
 
 让sh脚本具有可执行性。
 ### 2.在/root/kubeadm_v1.11.0目录下面执行
-### #cat kubeadm_init_master.sh
+
+#cat kubeadm_init_master.sh
+
 然后逐步执行(不建议执行./kubeadm_init_master.sh)。
+
 #./01_pre_check_and_configure.sh
+
 #./02_install_docker.sh
+
 #./03_install_kubernetes.sh
+
 #./04_pull_kubernetes_images_from_aliyun.sh
+
 #./05_kubeadm_init.sh
+
 #./06_install_flannel.sh
 
 注：
