@@ -19,97 +19,53 @@ wget https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-co
 
 a)修改heapater.yaml文件,因为 kubelet 启用了 https 所以如下配置需要增加 https 端口
  
-apiVersion: v1
-
+apiVersion: v1_
 kind: ServiceAccount
-
 metadata:
-
   name: heapster
-
   namespace: kube-system
-
 ---
-
 apiVersion: extensions/v1beta1
-
 kind: Deployment
-
 metadata:
-
   name: heapster
-
   namespace: kube-system
-
 spec:
-
   replicas: 1
-
   template:
-
     metadata:
-
       labels:
-
         task: monitoring
-
         k8s-app: heapster
-
     spec:
-
       serviceAccountName: heapster
-
       containers:
-
       - name: heapster
-
         image: k8s.gcr.io/heapster-amd64:v1.5.4
-
         imagePullPolicy: IfNotPresent
-
         command:
-
         - /heapster
-
       #  - --source=kubernetes:https://kubernetes.default
-
         - --source=kubernetes:https://kubernetes.default?kubeletHttps=true&kubeletPort=10250&insecure=true
-
         - --sink=influxdb:http://monitoring-influxdb.kube-system.svc:8086
 ---
 
 apiVersion: v1
-
 kind: Service
-
 metadata:
-
   labels:
-
     task: monitoring
-
     # For use as a Cluster add-on (https://github.com/kubernetes/kubernetes/tree/master/cluster/addons)
-
     # If you are NOT using this as an addon, you should comment out this line.
-
     kubernetes.io/cluster-service: 'true'
-
     kubernetes.io/name: Heapster
-
   name: heapster
-
   namespace: kube-system
-
 spec:
-
   ports:
-
   - port: 80
-
     targetPort: 8082
-
   selector:
-
     k8s-app: heapster
 
 b)修改heapater-rbac.yaml文件，将 serviceAccount kube-system:heapster 与 ClusterRole system:kubelet-api-admin 绑定，授予它调用 kubelet API 的权限
