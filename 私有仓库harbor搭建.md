@@ -24,6 +24,6 @@
 
 `#tar xvf harbor-offline-installer-v1.1.2.tgz`
 
-配置harbor，解压缩之后，目录下回生成harbor.conf文件，该文件就是Harbor的配置文件
+配置harbor，解压缩之后，目录下回生成harbor.conf文件，该文件就是Harbor的配置文件,默认或根据需要调整参数。
 
-启动harbor, 修改完配置文件后，在的当前目录执行./install.sh，Harbor服务就会根据当期目录下的docker-compose.yml开始下载依赖的镜像，检测并按照顺序依次启动各个服务
+启动harbor，在的当前目录执行./install.sh，Harbor服务就会根据当期目录下的docker-compose.yml开始下载依赖的镜像，检测并按照顺序依次启动各个服务
